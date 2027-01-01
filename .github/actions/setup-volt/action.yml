@@ -33,8 +33,8 @@ runs:
       shell: bash
       run: |
         set -e
-        ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update
-        ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config libxkbfile-dev libkrb5-dev libsecret-1-dev libgbm1
+        bash ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update
+        bash ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config libxkbfile-dev libkrb5-dev libsecret-1-dev libgbm1
 
     # pnpm runs the root preinstall after it built the dependencies, which need the patched headers.
     - name: Install Electron headers

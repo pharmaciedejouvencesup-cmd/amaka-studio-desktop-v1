@@ -335,8 +335,8 @@ jobs:
       - name: Install system dependencies
         run: |
           set -e
-          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update
-          ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config libxkbfile-dev libkrb5-dev libgbm1 rpm fakeroot dpkg-dev
+          bash ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update
+          bash ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config libxkbfile-dev libkrb5-dev libgbm1 rpm fakeroot dpkg-dev
 
       # The store holds the packages for the runner's architecture whatever the job builds for
       # (npm_config_arch only affects native builds), so all Linux jobs share it.
@@ -361,7 +361,7 @@ jobs:
       - name: Install dependencies
         run: |
           set -e
-          source ./build/azure-pipelines/linux/setup-env.sh
+          source <(bash ./build/azure-pipelines/linux/setup-env.sh) || source ./build/azure-pipelines/linux/setup-env.sh
           for i in {1..5}; do
             pnpm install --frozen-lockfile && break
             if [ $i -eq 5 ]; then echo "pnpm install failed too many times" >&2; exit 1; fi
@@ -408,7 +408,7 @@ jobs:
         run: node build/volt/ci/packagedSmoke.mjs ../VSCode-linux-x64 --server
 
       - name: Collect assets
-        run: build/volt/release/linux-package.sh "${{ matrix.arch }}"
+        run: bash build/volt/release/linux-package.sh "${{ matrix.arch }}"
         env:
           CHANNEL: ${{ inputs.channel }}
 

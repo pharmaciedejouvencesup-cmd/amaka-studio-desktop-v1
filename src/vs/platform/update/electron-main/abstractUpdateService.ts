@@ -564,14 +564,22 @@ export abstract class AbstractUpdateService extends Disposable implements IUpdat
 	 */
 	protected async parseUpdateResponse(context: IRequestContext): Promise<IUpdate | null> {
 		if (!this.productService.voltRelease || !this.channel) {
-			return asJson<IUpdate>(context);
+			try {
+				return await asJson<IUpdate>(context);
+			} catch {
+				return null;
+			}
 		}
 		if (context.res.statusCode === 404) {
 			return null; // nothing published for this platform yet
 		}
-		const entry = await asJson<unknown>(context);
-		this.checkVoltFeedTrust(entry, this.channel);
-		return this.decideVoltUpdate(entry) ?? null;
+		try {
+			const entry = await asJson<unknown>(context);
+			this.checkVoltFeedTrust(entry, this.channel);
+			return this.decideVoltUpdate(entry) ?? null;
+		} catch {
+			return null;
+		}
 	}
 
 	/** Volt: the highest signed feed version accepted per feed URL, so an older signed feed is refused. */

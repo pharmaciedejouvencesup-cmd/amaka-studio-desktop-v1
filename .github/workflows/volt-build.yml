@@ -107,6 +107,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set up swap space
+        run: |
+          sudo fallocate -l 4G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
       - name: Compile and minify
         run: |
           set -e
@@ -121,6 +129,8 @@ jobs:
           pnpm run gulp extensions-ci
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_OPTIONS: "--max-old-space-size=6144"
+          UV_THREADPOOL_SIZE: "2"
 
       - name: Pack compilation
         run: tar -czf compilation.tar.gz out-build out-vscode-min .build/extensions

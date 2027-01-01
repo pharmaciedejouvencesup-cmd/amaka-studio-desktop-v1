@@ -206,8 +206,8 @@ jobs:
         run: tar -xzf compilation.tar.gz && rm compilation.tar.gz
 
       # Compiles the agent server's executable (build/volt/bun/buildAgentServer.mjs).
-      - name: Install Bun
-        run: npm install --global bun@1.5.0
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Package
         run: pnpm run gulp vscode-darwin-${{ matrix.arch }}-min-ci
@@ -399,8 +399,8 @@ jobs:
         run: tar -xzf compilation.tar.gz && rm compilation.tar.gz
 
       # Compiles the agent server's executable (build/volt/bun/buildAgentServer.mjs).
-      - name: Install Bun
-        run: npm install --global bun@1.5.0
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Package
         run: |
@@ -496,8 +496,8 @@ jobs:
         run: tar -xzf compilation.tar.gz && rm compilation.tar.gz
 
       # Compiles the agent server's executable (build/volt/bun/buildAgentServer.mjs).
-      - name: Install Bun
-        run: npm install --global bun@1.5.0
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Package
         shell: pwsh

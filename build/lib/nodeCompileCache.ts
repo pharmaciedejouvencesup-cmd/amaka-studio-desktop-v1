@@ -120,8 +120,10 @@ export async function validateNodeCompileCache(rootDirectory: string, architectu
 		if (temporaryEntries.length > 0) {
 			console.log(`Removed ${temporaryEntries.length} interrupted ${kind} Node.js compile cache write(s) in ${cacheDirectory}: ${temporaryEntries.map(entry => entry.name).join(', ')}.`);
 		}
-		const cacheEntries = allCacheEntries.filter(entry => entry.isFile() && nodeCompileCacheEntryPattern.test(entry.name));
-		const cacheEntryCount = cacheEntries.length;
+
+		const cacheEntries = allCacheEntries.filter(entry => !temporaryEntries.includes(entry));
+		const validCacheEntries = cacheEntries.filter(entry => entry.isFile() && nodeCompileCacheEntryPattern.test(entry.name));
+		const cacheEntryCount = validCacheEntries.length;
 		if (cacheEntryCount === 0) {
 			continue;
 		}
@@ -134,23 +136,6 @@ export async function validateNodeCompileCache(rootDirectory: string, architectu
 		try {
 			await fs.promises.rm(path.join(kindDirectory, '.ready'));
 		} catch {}
-	}
-	return totalCacheEntryCount;
-}
-
-		const cacheEntries = allCacheEntries.filter(entry => !temporaryEntries.includes(entry));
-		const validCacheEntries = cacheEntries.filter(entry => entry.isFile() && nodeCompileCacheEntryPattern.test(entry.name));
-		const cacheEntryCount = validCacheEntries.length;
-		if (cacheEntryCount === 0) {
-			throw new Error(`Node.js compile cache generation produced no ${kind} cache entries in ${cacheDirectory}.`);
-		}
-		const unexpectedCacheEntries = cacheEntries.filter(entry => !entry.isFile() || !nodeCompileCacheEntryPattern.test(entry.name));
-		if (unexpectedCacheEntries.length > 0) {
-			throw new Error(`Node.js compile cache generation produced unexpected ${kind} cache entries in ${cacheDirectory}: ${unexpectedCacheEntries.map(entry => entry.name).join(', ')}.`);
-		}
-		totalCacheEntryCount += cacheEntryCount;
-		console.log(`Generated ${cacheEntryCount} ${kind} Node.js compile cache entries in ${cacheDirectory}.`);
-		await fs.promises.rm(path.join(kindDirectory, '.ready'));
 	}
 	return totalCacheEntryCount;
 }

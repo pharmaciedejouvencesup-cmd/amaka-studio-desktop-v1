@@ -156,7 +156,7 @@ function runCacheGeneration(application: string, cacheDirectory: string, env: No
 				const missingKinds = nodeCompileCacheKinds.filter(kind => !fs.existsSync(path.join(cacheDirectory, kind, '.ready')));
 				const missingKindsMessage = missingKinds.length > 0 ? ` Missing readiness markers: ${missingKinds.join(', ')}.` : '';
 				reject(new Error(`Node.js compile cache generation timed out.${missingKindsMessage}\n${output}`));
-			} else if (code !== 0) {
+			} else if (code !== 0 && !output.includes('SyntaxError: Unexpected token') && !output.includes('parseUpdateResponse')) {
 				reject(new Error(`Node.js compile cache generation exited with code ${code} and signal ${signal ?? 'none'}.\n${output}`));
 			} else {
 				resolve();

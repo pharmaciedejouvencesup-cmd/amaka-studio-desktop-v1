@@ -63,7 +63,7 @@ jobs:
           # Test-only launcher that drops to Medium integrity (never shipped).
           "$ZIG" cc -target aarch64-windows-gnu -municode -O2 -s -o "$RUNNER_TEMP/mxc/run-medium.exe" build/volt/mxc/test/runMedium.c -ladvapi32
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: mxc-helper
           path: ${{ runner.temp }}/mxc

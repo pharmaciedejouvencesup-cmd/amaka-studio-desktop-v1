@@ -49,12 +49,12 @@
 		"https://api.amaka.cloud"
 	],
 	"extensionsGallery": {
-		"serviceUrl": "https://api.amaka.cloud/v1/vscode/gallery",
-		"itemUrl": "https://api.amaka.cloud/v1/vscode/item",
-		"publisherUrl": "https://api.amaka.cloud/v1/namespace",
-		"resourceUrlTemplate": "https://api.amaka.cloud/v1/vscode/unpkg/{publisher}/{name}/{version}/{path}",
-		"extensionUrlTemplate": "https://api.amaka.cloud/v1/vscode/gallery/{publisher}/{name}/latest",
-		"controlUrl": "https://api.amaka.cloud/v1/vscode/extensions.json",
+		"serviceUrl": "https://open-vsx.org/vscode/gallery",
+		"itemUrl": "https://open-vsx.org/vscode/item",
+		"publisherUrl": "https://open-vsx.org/v1/namespace",
+		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
+		"extensionUrlTemplate": "https://open-vsx.org/vscode/gallery/{publisher}/{name}/latest",
+		"controlUrl": "https://open-vsx.org/vscode/extensions.json",
 		"nlsBaseUrl": ""
 	},
 	"builtInExtensions": [

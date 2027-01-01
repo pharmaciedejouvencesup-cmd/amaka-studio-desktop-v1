@@ -1,0 +1,62 @@
+name: Set up Volt
+description: >-
+  Node from .nvmrc, the pnpm that package.json pins, and the dependencies of the root, build/ and
+  remote/. The pnpm store comes from the cache, which the release jobs on Linux (volt-build.yml) share,
+  so an install only downloads the packages that changed; native modules are built on every run.
+
+inputs:
+  github-token:
+    description: Token for the GitHub downloads postinstall makes (avoids anonymous rate limits)
+    required: true
+
+outputs:
+  cache-hit:
+    description: Whether the cache had the pnpm store of these lockfiles
+    value: ${{ steps.pnpm-store.outputs.cache-hit }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+
+    - uses: ./.github/actions/setup-pnpm
+
+    - name: Restore pnpm store cache
+      id: pnpm-store
+      uses: ./.github/actions/restore-pnpm-store
+      with:
+        key-prefix: volt-pnpm-store-linux
+
+    - name: Install system dependencies
+      shell: bash
+      run: |
+        set -e
+        ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get update
+        ./build/azure-pipelines/linux/apt-retry.sh sudo apt-get install -y pkg-config libxkbfile-dev libkrb5-dev libsecret-1-dev libgbm1
+
+    # pnpm runs the root preinstall after it built the dependencies, which need the patched headers.
+    - name: Install Electron headers
+      shell: bash
+      run: pnpm run preinstall
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        set -e
+        for i in {1..5}; do
+          pnpm install --frozen-lockfile && break
+          if [ "$i" -eq 5 ]; then echo "pnpm install failed too many times" >&2; exit 1; fi
+          echo "pnpm install failed $i, retrying..."
+        done
+      env:
+        npm_config_arch: x64
+        VSCODE_ARCH: x64
+        ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+
+    - name: Save pnpm store cache
+      if: steps.pnpm-store.outputs.cache-hit != 'true'
+      uses: ./.github/actions/save-pnpm-store

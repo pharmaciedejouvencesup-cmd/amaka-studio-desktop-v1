@@ -1,0 +1,27 @@
+{
+  "title": "Chat Apps",
+  "icon": "volt:chats",
+  "pages": [
+    "index",
+    "slack",
+    "telegram",
+    "discord",
+    "gmail",
+    "matrix",
+    "mattermost",
+    "zulip",
+    "rocketchat",
+    "irc",
+    "twitch",
+    "mastodon",
+    "bluesky",
+    "ntfy",
+    "signal",
+    "whatsapp",
+    "line",
+    "messenger",
+    "googlechat",
+    "teams",
+    "imessage"
+  ]
+}

@@ -1,0 +1,336 @@
+---
+title: Install Volt
+description: >-
+  Download and install Volt on macOS, Windows or Linux, open it the first time, add the volt
+  command to your terminal, choose the Stable, Beta or Nightly channel, update and uninstall.
+icon: ArrowDownToLine
+keywords: [setup, dmg, deb rpm, curl install script, homebrew alternative, smartscreen, command not found, remove volt]
+---
+
+Volt runs on macOS, Windows and Linux and is in public beta. Get it from the [download page](/download), from
+[GitHub Releases](https://github.com/LeulAria/volt/releases/latest), or with
+[one command](#install-with-one-command).
+
+<Screenshot src="/docs/shots/get-started/install.webp" alt="A newly opened Volt window with the chat list on the left and an empty composer in the middle" caption="Volt on first launch, ready for a project and a prompt." />
+
+## Pick your download
+
+| Your computer | File to download |
+| --- | --- |
+| Mac with Apple silicon (M1 and newer) | `volt-stable-<version>-darwin-arm64.dmg` |
+| Mac with an Intel chip | `volt-stable-<version>-darwin-x64.dmg` |
+| Windows 10 or 11 | `volt-stable-<version>-win32-x64-user-setup.exe` (Arm PCs: `win32-arm64`) |
+| Linux | `volt-stable-<version>-linux-<x64, arm64 or armhf>` as `.deb`, `.rpm` or `.tar.gz` |
+
+Every file is named `volt-<channel>-<version>-<os>-<arch>.<ext>`, for example `volt-stable-0.0.8-darwin-arm64.dmg`.
+
+<Callout type="info" title="Platform support">
+  Volt is developed and tested on macOS. The Windows and Linux builds come from the same pipeline but have had little
+  testing.
+</Callout>
+
+## Install
+
+<Tabs items={["macOS", "Windows", "Linux"]}>
+<Tab value="macOS">
+
+You need macOS 11 or later.
+
+1. Download the `.dmg`: `darwin-arm64` for Apple silicon, `darwin-x64` for Intel. Not sure? Run `uname -m` in Terminal:
+   `arm64` is Apple silicon, `x86_64` is Intel.
+2. Open the `.dmg`. Its window shows Axum at night with an arrow from **Volt** to **Applications**: drag Volt onto
+   Applications.
+3. Open Volt from Applications or Spotlight. From 0.0.4, builds are signed with an Apple Developer ID and notarized, so
+   macOS opens them like any other app.
+
+<Callout type="warn" title="Volt 0.0.3 and older">
+  Those builds were not signed and cannot update themselves. Download the new version once and replace the app in
+  Applications. Your settings and chats stay.
+</Callout>
+
+</Tab>
+<Tab value="Windows">
+
+1. Download `volt-stable-<version>-win32-x64-user-setup.exe` (`win32-arm64` on an Arm PC). It needs no administrator
+   rights.
+2. Run it. The installers are not code-signed yet, so Windows shows **Windows protected your PC**. Click **More info**,
+   then **Run anyway**.
+3. Finish the installer and open Volt from the Start menu. The installer adds a `volt` command to your `PATH`.
+
+The `.zip` is a portable copy: unpack it anywhere and run `Volt.exe`.
+
+</Tab>
+<Tab value="Linux">
+
+```bash
+# Debian, Ubuntu
+sudo apt install ./volt-stable-0.0.8-linux-x64.deb
+
+# Fedora, RHEL, openSUSE
+sudo dnf install ./volt-stable-0.0.8-linux-x64.rpm
+
+# Any distribution, no root: unpack the tar.gz and run the volt binary inside
+tar xzf volt-stable-0.0.8-linux-x64.tar.gz
+```
+
+Then run `volt` or `volt .`.
+
+</Tab>
+</Tabs>
+
+## Install with one command
+
+On macOS or Linux, this downloads the latest build, checks its SHA-256 against the release and needs no `sudo`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LeulAria/VOLT/main/install.sh | bash
+```
+
+| Platform | Where it installs |
+| --- | --- |
+| macOS | `Volt.app` in `/Applications`, or `~/Applications` when that is not writable |
+| Linux | Unpacked into `~/.local/share/volt`, with a link at `~/.local/bin/volt` |
+
+| Variable | What it does |
+| --- | --- |
+| `VOLT_VERSION` | Installs that version, for example `VOLT_VERSION=0.0.8` |
+| `VOLT_INSTALL_DIR` | Installs into that folder |
+
+[Read the script](https://github.com/LeulAria/volt/blob/main/install.sh) before you run it; it is short.
+
+To do the same by hand on a Mac:
+
+```bash
+ARCH=arm64          # use x64 on an Intel Mac
+VERSION=0.0.8
+
+curl -fL -o ~/Downloads/Volt.dmg \
+  "https://github.com/LeulAria/volt/releases/download/v${VERSION}/volt-stable-${VERSION}-darwin-${ARCH}.dmg"
+hdiutil attach ~/Downloads/Volt.dmg -nobrowse -quiet
+cp -R /Volumes/Volt/Volt.app /Applications/
+hdiutil detach /Volumes/Volt -quiet
+open -a Volt
+```
+
+## First launch
+
+The four-step intro lets you choose agents, add projects and optionally connect a phone. Press <kbd>Esc</kbd> to leave early.
+
+<Screenshot src="/docs/shots/get-started/install-2.webp" alt="The Volt icon above a white Get started button with a lightning bolt" caption="Click Get started to choose your agents, or click the large Volt icon to replay the intro." />
+
+| Step | What it does |
+| --- | --- |
+| **Get started** | A quick reel of portrait and landscape cards plays, then the Volt icon and **Get started** appear. Click the reel to skip the animation or the icon to replay it. With reduced motion on, you see the button right away. |
+| **Choose your agents** | Each row shows an agent’s status and its switch or setup action. Connected agents start on. Switch one off to hide its models from the picker without signing out. **Set up** and **Sign in** open a terminal. The intro returns when the check passes. **Re-detect** checks again without resetting your choices. |
+| **Bring your projects and chats** | Lists your recent folders and the chats you had there in other agents. Check what you want and click **Import**. You can also use **Add folder**, **Git URL** or **GitHub**. Choose **Not now** to skip, or **Back** at the bottom left to return to your agents. See [Import chats from other agents](#import-chats-from-other-agents). |
+| **Connect your phone** | Choose **Skip** to finish without pairing. **Connect Volt** opens the pairing dialog over the intro. Choose a connection, scan the code with your phone and click **Done** to finish. Closing the dialog before pairing returns you to this step. |
+
+<kbd>Enter</kbd> runs the main action when no control has focus. <kbd>←</kbd> and <kbd>→</kbd> move between steps.
+
+<Screenshot src="/docs/shots/get-started/install-4.webp" alt="Choose your agents with Back below the left column and Continue below the right" caption="Turn on the agents you want and click Continue. To replay the welcome screen, click Back at the bottom left." />
+
+<Screenshot src="/docs/shots/get-started/install-5.webp" alt="Projects with checkboxes and chat counts below a filter field and two menus, the first project open on its chats from several apps" caption="Open a project to choose its chats one by one, or switch to Chats by app to import everything from one app." />
+
+<Screenshot src="/docs/shots/get-started/install-3.webp" alt="Connect your phone with Skip and Connect Volt below the laptop and phone illustration" caption="Connect a phone without leaving the intro, or finish setup and pair later." />
+
+The intro opens once per computer, and only when there are no chats yet. To see it again, run **Volt: Show Intro** from
+the Command Palette. To set up agents and projects in a small window instead, run **Volt: Set Up Agents and Projects**.
+
+### Import chats from other agents
+
+Bring your older chats into Volt and carry on with them. The intro offers this on its projects step. Later, run
+**Volt: Import Projects and Chats** from the Command Palette.
+
+| App | What is imported |
+| --- | --- |
+| Claude Code, Codex | Sessions from the terminal, the desktop apps and the editor extensions |
+| Cursor | Agent chats from the editor and the CLI |
+| T3 Code, Synara | Threads, without the ones their subagents ran |
+| Grok Build, Gemini CLI, Pi | Sessions from the terminal |
+| Antigravity | Conversations in its newer format. Older ones are encrypted by the app and can't be read. |
+
+Filter the list by typing, or with the two menus:
+
+- **Projects** lists folders, each with its chats. **Chats by app** lists chats under the app they come from. Check an app to import
+  everything from it.
+- **All apps** narrows the list to one app.
+
+What to expect after importing:
+
+- An imported chat keeps its title, its dates, the messages and one line per tool call. Pasted images show as `[Image]`.
+- Settled, archived, pinned and snoozed chats from T3 Code and Synara stay that way in Volt's sidebar. Archived and pinned
+  Codex threads and archived Cursor chats do too. Any other chat goes to **Settled** once it is older than
+  `volt.agent.home.autoSettleDays`. The import list shows where each chat will go.
+- Until you open it, a chat's row shows the app it came from.
+- The chat opens on the agent it came from. For Claude Code, Codex and Grok, your first message continues the original
+  session when Volt can, so the agent still knows everything it did there. Otherwise Volt hands over the conversation.
+- Importing only reads the other app's files. If the chat runs in Volt's sandbox, Claude Code and Codex continue on a private
+  copy. With the sandbox off, they add the new messages to the original session, as in a terminal. Grok does so either way.
+- Chats already in Volt are not listed again. Chats from your home folder, temporary folders and folders that no longer exist are left out.
+
+#### Example: finish a Claude Code session in Volt
+
+You started a fix with `claude` in a terminal and want to review the changes in Volt.
+
+1. Run **Volt: Import Projects and Chats**.
+2. Open the project, leave only that chat checked and click **Import**.
+3. Open the chat from the sidebar and send `Run the tests and show me what is left.`
+
+Claude continues with the context it had in the terminal.
+
+To set up by hand:
+
+1. **Connect an agent.** Open **Volt Settings** with <kbd>⌘</kbd><kbd>,</kbd> (<kbd>Ctrl</kbd><kbd>,</kbd>) and choose
+   **Providers & Models**. Use an agent CLI you are signed in to, an API key, or a local model through Ollama or LM
+   Studio. [Providers](/docs/providers) has a guide for each.
+2. **Add a project.** Press <kbd>⌥</kbd><kbd>⌘</kbd><kbd>A</kbd> (<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>A</kbd>) for
+   **Add Project** and choose a folder on this computer, a Git URL or a GitHub repository.
+3. **Start a chat.** Press <kbd>⌘</kbd><kbd>N</kbd> (<kbd>Ctrl</kbd><kbd>N</kbd>). The
+   [quickstart](/docs/get-started/quickstart) walks through the first one.
+
+## Use Volt from the terminal
+
+<Tabs items={["macOS", "Windows", "Linux"]}>
+<Tab value="macOS">
+
+Press <kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> in Volt and run **Shell Command: Install 'volt' command in PATH**. macOS asks
+for your password once, to link `volt` into `/usr/local/bin`. Then open a new terminal window.
+
+To remove it, run **Shell Command: Uninstall 'volt' command from PATH**.
+
+You can also start Volt without the command:
+
+```bash
+open -a Volt                  # launch Volt
+open -a Volt ~/code/my-app    # open a folder in Volt
+/Applications/Volt.app/Contents/Resources/app/bin/code --version
+```
+
+</Tab>
+<Tab value="Windows">
+
+The installer adds `volt` to your `PATH`. Open a new PowerShell or Command Prompt window after installing.
+
+</Tab>
+<Tab value="Linux">
+
+The `.deb` and `.rpm` packages and the install script provide `volt`. With the script, make sure `~/.local/bin` is on
+your `PATH`.
+
+</Tab>
+</Tabs>
+
+```bash
+volt .                        # open the current folder
+volt ~/code/my-app            # open a project
+volt --new-window ~/code/my-app
+volt --version
+volt --help
+```
+
+The [CLI reference](/docs/reference/cli) lists the rest.
+
+## Example: from a clean Mac to a first answer
+
+You have a new Mac, a Claude plan and a repository on GitHub.
+
+1. Install and open Volt from Terminal:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/LeulAria/VOLT/main/install.sh | bash
+   open -a Volt
+   ```
+
+2. When the Volt icon appears, click **Get started**. On **Choose your agents**, **Claude** reads **Not
+   installed**: click **Set up**. The install runs in a terminal while the intro waits in the corner, then comes back
+   with Claude marked **Needs sign-in**. Click **Sign in** and finish the login in the same way.
+3. Leave **Claude** on and click **Continue**. On the projects step, click **GitHub** and pick your repository.
+   Choose **Not now** if you don't want to import any checked folders, or **Continue** if none are checked.
+4. On **Connect your phone**, click **Skip**. Open the repository from the sidebar, press <kbd>⌘</kbd><kbd>N</kbd>, set the mode to **Ask**
+   and send a question that changes nothing:
+
+   ```text
+   What does this project do, how do I run it, and which three files should I read first?
+   ```
+
+A summary based on the files the agent read means the install, the sign-in and the project all work.
+
+## Choose a release channel
+
+Each channel is its own app with its own settings, so you can install them side by side. Pick one on the
+[download page](/download); the install steps are the same.
+
+| Channel | App | Command | Data folder | File name starts with |
+| --- | --- | --- | --- | --- |
+| Stable | Volt | `volt` | `~/.volt` | `volt-stable-` |
+| Beta | Volt Beta | `volt-beta` | `~/.volt-beta` | `volt-beta-` |
+| Nightly | Volt Nightly | `volt-nightly` | `~/.volt-nightly` | `volt-nightly-` |
+
+All three come from the same release pipeline. A Nightly is built only when the code changed since the last one.
+
+## Update
+
+Volt checks for new versions and tells you when one is out.
+
+| Platform | How it updates |
+| --- | --- |
+| macOS | Downloads and installs by itself. When one is ready, click **Restart to Update**. (0.0.3 or older: replace the app once by hand.) |
+| Windows | Setup installs download in the background and update in place. A zip install shows the download instead. |
+| Linux | Volt opens the download page. |
+
+Settings, chats and projects carry over. They live in `~/.volt` (and `~/Library/Application Support/Volt` on a Mac).
+
+## Uninstall
+
+<Tabs items={["macOS", "Windows", "Linux"]}>
+<Tab value="macOS">
+
+```bash
+osascript -e 'quit app "Volt"'
+rm -rf /Applications/Volt.app
+rm -f /usr/local/bin/volt        # only if you installed the shell command
+```
+
+</Tab>
+<Tab value="Windows">
+
+Remove Volt in **Settings > Apps**.
+
+</Tab>
+<Tab value="Linux">
+
+Remove the package with `apt remove volt` or `dnf remove volt`, or delete `~/.local/share/volt` and
+`~/.local/bin/volt` if you used the install script.
+
+</Tab>
+</Tabs>
+
+<Callout type="warn" title="Deleting your data">
+  Removing the app keeps your settings and chats. To delete them too, remove the data folder. This cannot be undone.
+
+  ```bash
+  rm -rf ~/.volt "$HOME/Library/Application Support/Volt"
+  ```
+</Callout>
+
+## Fix install problems
+
+| What you see | What to do |
+| --- | --- |
+| *"Volt" Not Opened* or no **Restart to Update** on a Mac | You have 0.0.3 or older, which was not signed. Download the new version once and replace the app. |
+| The icon bounces and nothing opens | You may have the wrong build. Use `arm64` on Apple silicon and `x64` on Intel (check with `uname -m`). |
+| *You do not have permission to open the application* | A managed Mac (work or school) can block apps from outside the App Store. Ask your administrator, or [build Volt from source](https://github.com/LeulAria/volt#build-from-source). |
+| `volt: command not found` | Run **Shell Command: Install 'volt' command in PATH** in Volt, then open a new terminal. |
+| Windows blocks the installer | Click **More info**, then **Run anyway**. |
+
+Something else? See [Troubleshooting](/docs/reference/troubleshooting), or
+[open an issue](https://github.com/LeulAria/volt/issues/new/choose) with your system, chip (`uname -m` on a Mac) and
+the Volt version (**Volt > About Volt**).
+
+## Next steps
+
+<Cards>
+  <Card title="Quickstart" href="/docs/get-started/quickstart" description="From launch to a first committed change." />
+  <Card title="Providers" href="/docs/providers" description="Connect an agent CLI, an API key or a local model." />
+  <Card title="Web and phone" href="/docs/remote/web-and-phone" description="Use Volt without the desktop app." />
+</Cards>

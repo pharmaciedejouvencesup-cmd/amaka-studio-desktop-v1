@@ -1,0 +1,22 @@
+node_modules
+
+.DS_Store
+.cache
+.vercel
+.output
+.nitro
+/build/
+/api/
+/server/build
+/public/build
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.tanstack
+
+.source
+# The local sign-in database (see AUTH-DEPLOY.md)
+.data
+# Share images, written by each build (scripts/og/generate.mjs)
+/public/og/

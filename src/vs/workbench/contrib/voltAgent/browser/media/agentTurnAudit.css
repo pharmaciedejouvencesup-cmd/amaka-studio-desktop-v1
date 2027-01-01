@@ -1,0 +1,112 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Volt ADK. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+/*
+ * The turn audit under a finished reply. It is the receipt card (agentReceipt.css) with a header
+ * that folds: one line while closed, the claims, broken rules and side effects when opened.
+ */
+.volt-agent-turn-audit {
+	margin: 6px 0 2px;
+	padding: 5px 8px;
+	gap: 0;
+}
+
+.volt-agent-turn-audit.expanded {
+	padding-bottom: 10px;
+}
+
+.volt-agent-turn-audit-head {
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.volt-agent-turn-audit-head:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.volt-agent-turn-audit.partial .volt-agent-receipt-verdict .codicon {
+	color: var(--vscode-editorWarning-foreground);
+}
+
+.volt-agent-turn-audit .volt-agent-receipt-title {
+	color: var(--vscode-descriptionForeground);
+	font-weight: 400;
+}
+
+/* The summary reads on from the title, not from the far edge. */
+.volt-agent-turn-audit-summary.volt-agent-receipt-meta {
+	flex: 1 1 auto;
+	margin-left: 2px;
+	font-size: 13px;
+}
+
+.volt-agent-turn-audit.partial .volt-agent-turn-audit-summary {
+	color: var(--vscode-foreground);
+}
+
+.volt-agent-turn-audit-chevron {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	flex: none;
+	color: var(--vscode-descriptionForeground);
+}
+
+.volt-agent-turn-audit-chevron .codicon {
+	font-size: 12px;
+}
+
+.volt-agent-turn-audit-section.volt-agent-receipt-section {
+	gap: 4px;
+}
+
+.volt-agent-turn-audit-section .volt-agent-receipt-lines {
+	margin-top: 2px;
+	padding: 0;
+}
+
+.volt-agent-turn-audit-kind {
+	margin-right: 6px;
+	font-weight: 500;
+}
+
+.volt-agent-turn-audit-quote {
+	color: var(--vscode-descriptionForeground);
+}
+
+.volt-agent-turn-audit .volt-agent-receipt-line.missing .volt-agent-turn-audit-kind {
+	color: var(--vscode-foreground);
+}
+
+/* A row whose evidence is a tool call of this reply: it shows the call. */
+.volt-agent-turn-audit .volt-agent-receipt-line.revealable {
+	cursor: pointer;
+	border-radius: 4px;
+}
+
+.volt-agent-turn-audit .volt-agent-receipt-line.revealable:hover .volt-agent-receipt-command {
+	background: var(--vscode-toolbar-hoverBackground);
+}
+
+.volt-agent-turn-audit .volt-agent-receipt-line.revealable:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 1px;
+}
+
+/* The tool call an audit row pointed at, for a moment. */
+.volt-agent-audit-revealed {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 2px;
+	border-radius: 6px;
+}

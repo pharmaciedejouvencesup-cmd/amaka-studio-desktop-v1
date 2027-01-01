@@ -1,0 +1,73 @@
+---
+title: Inbox
+description: >-
+  The Inbox lists only the chats that need you and the ones that finished: how to open it, how it is sorted,
+  filters, and Go to Next Chat That Needs You.
+icon: Inbox
+---
+
+The Inbox answers one question: what should I look at now? It leaves out every chat that is working or that you have already
+read.
+
+<Screenshot src="/docs/shots/agents/inbox.webp" alt="The Inbox with two chats under Needs You and one finished chat under Done" caption="The Inbox: what needs you first, then what finished." />
+
+## Open the Inbox
+
+Run **Volt: Show Inbox** from the command palette, or open the `volt://inbox` [link](/docs/remote/open-in-volt). The list takes
+the place of the chat list. **Tasks** brings all chats back. The icon column has no Inbox icon: [**Fleet**](/docs/tools/fleet),
+at the top of the column, shows the same chats that wait on you under **Needs you**.
+
+## What is in it
+
+| Group | What goes there | Order |
+| --- | --- | --- |
+| **Needs You** | Chats that wait for an approval or an answer, or whose last run failed or was interrupted | The longest wait first |
+| **Done** | Chats that finished and have a reply you have not read | The newest first |
+
+A chat you open stays in the list until you open another one, so it does not disappear while you read it.
+
+Finished chats never count as waiting: Fleet's **Needs you** lists only the agents that wait on you.
+
+## Go to the next one
+
+**Go to Next Chat That Needs You** in the command palette opens the chat that has waited longest. Run it again for the next.
+With none left it says "No other chat needs you."
+
+It has no default key. To give it one, open **Keyboard Shortcuts**, search for its name and press the keys you want.
+
+## Filter and sort
+
+**Filter and Sort Inbox** in the title works like the one in **Tasks**, but keeps its own choices. Filter the Inbox to one
+project and **Tasks** still shows everything. When a filter hides all chats, the Inbox says "No chats match your filters".
+
+## Example: come back from lunch
+
+Nine chats are open, and you want to answer what waits before you read what finished.
+
+1. Run **Volt: Show Inbox**. Two chats are under **Needs You**, three under **Done**.
+2. Open the first. The agent asks to run `npm install`. Read the command and choose **Run**.
+3. Run **Go to Next Chat That Needs You**. This one asks a question: "Keep the old endpoint?" Answer:
+
+   ```text
+   Yes, for one release. Log a warning when it is called.
+   ```
+
+4. **Needs You** is empty. Open the three finished chats and review their changes.
+5. The Inbox says "You're all caught up". The four that still work are in **Tasks**.
+
+## Inbox, Tasks or Fleet
+
+| You want to | Open |
+| --- | --- |
+| Answer what waits, then read what finished | **Inbox** |
+| Find a chat, start one, sort them into groups | [**Tasks**](/docs/agents/chats) |
+| See running processes, issues and machines too | [**Fleet**](/docs/tools/fleet) |
+
+## Next steps
+
+<Cards>
+  <Card title="Tasks and chats" href="/docs/agents/chats" description="The list of every chat." />
+  <Card title="Fleet" href="/docs/tools/fleet" description="Agents, processes, issues and machines on one page." />
+  <Card title="Open in Volt" href="/docs/remote/open-in-volt" description="A link can open the Inbox too." />
+  <Card title="Keyboard shortcuts" href="/docs/get-started/keyboard-shortcuts" description="Give the next-chat command a key." />
+</Cards>

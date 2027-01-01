@@ -1,0 +1,264 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+/* Container */
+
+.monaco-workbench .part.editor > .content .editor-group-container {
+	height: 100%;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty  {
+	opacity: 0.5; /* dimmed to indicate inactive state */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty.active,
+.monaco-workbench .part.editor > .content .editor-group-container.empty.dragged-over {
+	opacity: 1; /* indicate active/dragged-over group through undimmed state */
+}
+
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container.empty.active:focus {
+	outline-offset: -2px;
+	outline: 1px solid var(--vscode-editorGroup-focusedEmptyBorder);
+}
+
+.monaco-workbench .part.editor > .content.empty .editor-group-container.empty.active:focus {
+	outline: none; /* never show outline for empty group if it is the last */
+}
+
+/* Watermark & shortcuts */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark  {
+	display: flex;
+	height: 100%;
+	max-width: 320px;
+	margin: auto;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container:not(.empty) > .editor-group-watermark {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container.empty > .editor-group-watermark,
+.monaco-workbench .part.editor > .content.auxiliary .editor-group-container.empty > .editor-group-watermark {
+	max-width: 200px;
+	height: calc(100% - 70px);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .letterpress {
+	width: 80px;
+	height: 80px;
+	flex-shrink: 0;
+	margin-bottom: 14px;
+	aspect-ratio: 1/1;
+	background-image: url('./letterpress-light.svg');
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.monaco-workbench.vs-dark .part.editor > .content .editor-group-container .editor-group-watermark > .letterpress {
+	background-image: url('./letterpress-dark.svg');
+}
+
+.monaco-workbench.hc-light .part.editor > .content .editor-group-container .editor-group-watermark > .letterpress {
+	background-image: url('./letterpress-hcLight.svg');
+}
+
+.monaco-workbench.hc-black .part.editor > .content .editor-group-container .editor-group-watermark > .letterpress {
+	background-image: url('./letterpress-hcDark.svg');
+}
+
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container > .editor-group-watermark > .shortcuts,
+.monaco-workbench .part.editor > .content.auxiliary .editor-group-container > .editor-group-watermark > .shortcuts,
+.monaco-workbench .part.editor > .content .editor-group-container.max-height-478px > .editor-group-watermark > .shortcuts {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts > .watermark-box {
+	display: flex;
+	flex-direction: column;
+	min-width: 230px;
+	gap: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts dl {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	margin: 0;
+	padding: 3px 2px 3px 8px;
+	border-radius: 5px;
+	opacity: .8;
+	cursor: pointer;
+	color: var(--vscode-editorWatermark-foreground);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts dl:hover {
+	opacity: 1;
+	background: color-mix(in srgb, var(--vscode-editorWatermark-foreground) 10%, transparent);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts dt {
+	text-align: left;
+	letter-spacing: 0.02em;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts dd {
+	text-align: right;
+	margin: 0;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts dt,
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts dd {
+	display: block;
+	font-size: 12px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark > .shortcuts .monaco-keybinding-key {
+	font-size: 10px;
+	padding: 2px 4px;
+}
+
+/* The watermark in the slot of a dragged card of a part grid. */
+.monaco-workbench .part-grid-slot-watermark {
+	background-image: url('./letterpress-light.svg');
+}
+
+.monaco-workbench.vs-dark .part-grid-slot-watermark {
+	background-image: url('./letterpress-dark.svg');
+}
+
+.monaco-workbench.hc-light .part-grid-slot-watermark {
+	background-image: url('./letterpress-hcLight.svg');
+}
+
+.monaco-workbench.hc-black .part-grid-slot-watermark {
+	background-image: url('./letterpress-hcDark.svg');
+}
+
+/* Rows of the empty editor hint */
+
+.monaco-workbench .empty-editor-hint-actions .watermark-entry {
+	display: flex;
+	align-items: center;
+	gap: var(--vscode-spacing-size80);
+	height: var(--vscode-spacing-size280);
+	padding: 0 var(--vscode-spacing-size80);
+	border-radius: var(--vscode-cornerRadius-small);
+	cursor: pointer;
+	color: var(--vscode-foreground);
+	font-size: var(--vscode-fontSize-body1);
+	font-weight: var(--vscode-fontWeight-regular);
+	text-decoration: none;
+}
+
+.monaco-workbench .empty-editor-hint-actions .watermark-entry:hover {
+	background-color: var(--vscode-toolbar-hoverBackground);
+	outline: var(--vscode-strokeThickness) dashed var(--vscode-toolbar-hoverOutline);
+	outline-offset: calc(-1 * var(--vscode-strokeThickness));
+}
+
+.monaco-workbench .empty-editor-hint-actions .watermark-entry:focus-visible {
+	outline: var(--vscode-strokeThickness) solid var(--vscode-focusBorder);
+	outline-offset: calc(-1 * var(--vscode-strokeThickness));
+}
+
+.monaco-workbench .empty-editor-hint-actions .watermark-entry > .watermark-icon {
+	flex: 0 0 auto;
+	width: var(--vscode-codiconFontSize);
+	font-size: var(--vscode-codiconFontSize);
+	color: var(--vscode-descriptionForeground);
+}
+
+.monaco-workbench .empty-editor-hint-actions .watermark-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.monaco-workbench .empty-editor-hint-actions .watermark-keybinding {
+	flex: 0 0 auto;
+	color: var(--vscode-descriptionForeground);
+}
+
+/* Title */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title {
+	position: relative;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title:not(.tabs) {
+	display: flex; /* when tabs are not shown, use flex layout */
+	flex-wrap: nowrap;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title.title-border-bottom::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: var(--title-border-bottom-left, 0px);
+	z-index: 9;
+	pointer-events: none;
+	background-color: var(--title-border-bottom-color);
+	width: var(--title-border-bottom-width, 100%);
+	height: 1px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty > .title {
+	display: none;
+}
+
+/* Optional full-width header rendered in flow between the tab bar and the editor
+ * pane (used by the Agents window single-pane layout). Height is set inline. */
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	overflow: hidden;
+}
+
+/* Toolbar */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-container-toolbar {
+	display: none;
+	height: 35px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty.locked > .editor-group-container-toolbar,
+.monaco-workbench .part.editor > .content:not(.empty) .editor-group-container.empty > .editor-group-container-toolbar,
+.monaco-workbench .part.editor > .content.auxiliary .editor-group-container.empty > .editor-group-container-toolbar {
+	display: block; /* show toolbar when more than one editor group or always when auxiliary or locked */
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-container-toolbar .actions-container {
+	justify-content: flex-end;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-container-toolbar .action-item {
+	margin-right: 4px;
+}
+
+/* Editor */
+
+.monaco-workbench .part.editor > .content .editor-group-container.empty > .editor-container {
+	display: none;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-container > .editor-instance {
+	height: 100%;
+}
+
+.monaco-workbench .part.editor > .content .grid-view-container {
+	width: 100%;
+	height: 100%;
+}

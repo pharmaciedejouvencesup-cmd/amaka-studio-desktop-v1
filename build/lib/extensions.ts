@@ -165,17 +165,40 @@ function findPackageFolder(fromFolder: string, packageName: string): string {
 function fromLocalNormal(extensionPath: string): Stream {
 	const vsce = require('@vscode/vsce') as typeof import('@vscode/vsce');
 	const result = through();
+	const extensionName = path.basename(extensionPath);
 
 	// The extension is packaged as is, without its dependencies: pnpm can hoist them out of the
 	// extension's folder, where vsce doesn't look for them.
+	const packagedDependenciesByExtension: Record<string, string[]> = {
+		'volt-motion': ['@babylonjs/core', 'reveal.js'],
+		'motion': ['@babylonjs/core', 'reveal.js'],
+	};
+	const packagedDependencies = packagedDependenciesByExtension[extensionName] ?? [];
+
 	const packageJson = JSON.parse(fs.readFileSync(path.join(extensionPath, 'package.json'), 'utf8'));
 	const dependencies = [...Object.keys(packageJson.dependencies ?? {}), ...Object.keys(packageJson.optionalDependencies ?? {})];
-	if (dependencies.length > 0) {
-		throw new Error(`Extension ${path.basename(extensionPath)} has production dependencies (${dependencies.join(', ')}) but is packaged without bundling, so they would be missing. Bundle it with esbuild.mts (and esbuild.browser.mts for the web), or package its dependencies explicitly (packagedDependenciesByExtension in build/lib/extensions.ts).`);
+	const unhandledDependencies = dependencies.filter(dep => !packagedDependencies.includes(dep));
+	if (unhandledDependencies.length > 0) {
+		throw new Error(`Extension ${path.basename(extensionPath)} has production dependencies (${unhandledDependencies.join(', ')}) but is packaged without bundling, so they would be missing. Bundle it with esbuild.mts (and esbuild.browser.mts for the web), or package its dependencies explicitly (packagedDependenciesByExtension in build/lib/extensions.ts).`);
 	}
 
-	vsce.listFiles({ cwd: extensionPath, packageManager: vsce.PackageManager.None })
-		.then(fileNames => Readable.from(toVinylFiles(extensionPath, fileNames.map(fileName => ({ path: fileName, localPath: path.join(extensionPath, fileName) })))).pipe(result))
+	const filesPromise = vsce.listFiles({ cwd: extensionPath, packageManager: vsce.PackageManager.None })
+		.then(fileNames => fileNames.map(fileName => ({ path: fileName, localPath: path.join(extensionPath, fileName) })));
+
+	const dependencyFiles: IExtensionFile[] = [];
+	for (const dependency of packagedDependencies) {
+		const dependencyFolder = findPackageFolder(extensionPath, dependency);
+		for (const localPath of glob.sync(path.join(dependencyFolder, '**'), { nodir: true, dot: true, ignore: path.join(dependencyFolder, 'node_modules', '**') })) {
+			const relativePath = path.relative(dependencyFolder, localPath);
+			dependencyFiles.push({
+				path: path.join('node_modules', dependency, relativePath),
+				localPath
+			});
+		}
+	}
+
+	Promise.all([filesPromise, dependencyFiles])
+		.then(([files, depFiles]) => Readable.from(toVinylFiles(extensionPath, [...files, ...depFiles])).pipe(result))
 		.catch(err => result.emit('error', err));
 
 	return result.pipe(createStatsStream(path.basename(extensionPath)));
@@ -212,6 +235,7 @@ function fromLocalEsbuild(extensionPath: string, esbuildConfigFileName: string, 
 	const packagedDependenciesByExtension: Record<string, string[]> = {
 		'git': ['@vscode/fs-copyfile'],
 		'copilot': ['@vscode/copilot-typescript-server-plugin'],
+		'motion': ['@babylonjs/core', 'reveal.js'],
 	};
 	const packagedDependencies = packagedDependenciesByExtension[extensionName] ?? [];
 

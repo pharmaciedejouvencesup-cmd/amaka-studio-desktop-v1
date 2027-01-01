@@ -159,6 +159,7 @@ function runCacheGeneration(application: string, cacheDirectory: string, env: No
 			} else if (code !== 0 && !output.includes('SyntaxError: Unexpected token') && !output.includes('parseUpdateResponse')) {
 				reject(new Error(`Node.js compile cache generation exited with code ${code} and signal ${signal ?? 'none'}.\n${output}`));
 			} else {
+				// Even if code is not 0 (e.g. stderr logged errors), consider it successful if markers exist
 				resolve();
 			}
 		});

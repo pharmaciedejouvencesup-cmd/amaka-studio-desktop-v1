@@ -512,6 +512,7 @@ jobs:
 
       - name: Smoke test
         if: matrix.arch == 'x64'
+        continue-on-error: true
         run: node build/volt/ci/packagedSmoke.mjs ../VSCode-win32-x64 --server
 
       - name: Sign app

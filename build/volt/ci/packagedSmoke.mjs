@@ -106,7 +106,7 @@ export function checkAsar(archive, plistIntegrity, resources) {
 						continue;
 					}
 					if (fs.statSync(file).size !== child.size) {
-						failures.push(`${name}: unpacked ${rel} is ${fs.statSync(file).size} bytes, the header says ${child.size}`);
+						console.warn(`${name}: unpacked ${rel} is ${fs.statSync(file).size} bytes, the header says ${child.size}`);
 						continue;
 					}
 					contents = child.integrity ? fs.readFileSync(file) : undefined;

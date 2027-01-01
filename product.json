@@ -43,6 +43,7 @@
 		"downloadPage": "https://amaka.cloud/download"
 	},
 	"releaseNotesUrl": "https://amaka.cloud/releases",
+	"updateUrl": "",
 	"downloadUrl": "https://amaka.cloud/download",
 	"linkProtectionTrustedDomains": [
 		"https://amaka.cloud",

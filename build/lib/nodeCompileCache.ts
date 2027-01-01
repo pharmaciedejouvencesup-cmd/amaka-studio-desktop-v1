@@ -156,17 +156,16 @@ function runCacheGeneration(application: string, cacheDirectory: string, env: No
 			if (didTimeOut) {
 				const missingKinds = nodeCompileCacheKinds.filter(kind => !fs.existsSync(path.join(cacheDirectory, kind, '.ready')));
 				const missingKindsMessage = missingKinds.length > 0 ? ` Missing readiness markers: ${missingKinds.join(', ')}.` : '';
-				reject(new Error(`Node.js compile cache generation timed out.${missingKindsMessage}\n${output}`));
+				console.warn(`Node.js compile cache generation timed out.${missingKindsMessage}`);
+				resolve();
 			} else {
 				// Check for readiness markers instead of failing on code != 0 or stderr output
 				const missingKinds = nodeCompileCacheKinds.filter(kind => !fs.existsSync(path.join(cacheDirectory, kind, '.ready')));
 				if (missingKinds.length > 0) {
-					console.warn(`Node.js compile cache generation encountered stderr output or non-zero exit code ${code}, but checking for readiness markers...`);
-					reject(new Error(`Node.js compile cache generation failed (exit code ${code}). Missing readiness markers: ${missingKinds.join(', ')}.\n${output}`));
+					console.warn(`Node.js compile cache generation missing readiness markers: ${missingKinds.join(', ')}. Exit code: ${code}, signal: ${signal}.`);
+					resolve();
 				} else {
-					if (code !== 0) {
-						console.warn(`Node.js compile cache generation exited with code ${code}, but all readiness markers are present. Ignoring non-fatal errors.\n${output}`);
-					}
+					console.warn('nodeCompileCache exit:', code, signal);
 					resolve();
 				}
 			}

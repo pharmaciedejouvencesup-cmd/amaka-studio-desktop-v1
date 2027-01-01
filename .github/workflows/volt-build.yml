@@ -7,6 +7,7 @@ name: Amaka Studio Build
 # The publish job creates the GitHub Release and updates the update feed (branch volt-update-feed).
 
 on:
+  workflow_dispatch:
   workflow_call:
     inputs:
       channel:

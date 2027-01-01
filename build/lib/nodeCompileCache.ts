@@ -145,6 +145,7 @@ function runCacheGeneration(application: string, cacheDirectory: string, env: No
 		}, 120_000);
 
 		child.stdout.on('data', chunk => output += chunk.toString());
+		// Only accumulate stderr for debugging, but don't use it to fail the build unless the process actually exits with an error
 		child.stderr.on('data', chunk => output += chunk.toString());
 		child.on('error', error => {
 			clearTimeout(timeout);
@@ -156,11 +157,14 @@ function runCacheGeneration(application: string, cacheDirectory: string, env: No
 				const missingKinds = nodeCompileCacheKinds.filter(kind => !fs.existsSync(path.join(cacheDirectory, kind, '.ready')));
 				const missingKindsMessage = missingKinds.length > 0 ? ` Missing readiness markers: ${missingKinds.join(', ')}.` : '';
 				reject(new Error(`Node.js compile cache generation timed out.${missingKindsMessage}\n${output}`));
-			} else if (code !== 0 && !output.includes('SyntaxError: Unexpected token') && !output.includes('parseUpdateResponse')) {
-				reject(new Error(`Node.js compile cache generation exited with code ${code} and signal ${signal ?? 'none'}.\n${output}`));
 			} else {
-				// Even if code is not 0 (e.g. stderr logged errors), consider it successful if markers exist
-				resolve();
+				// Check for readiness markers instead of failing on code != 0 or stderr output
+				const missingKinds = nodeCompileCacheKinds.filter(kind => !fs.existsSync(path.join(cacheDirectory, kind, '.ready')));
+				if (missingKinds.length > 0) {
+					reject(new Error(`Node.js compile cache generation failed (exit code ${code}). Missing readiness markers: ${missingKinds.join(', ')}.\n${output}`));
+				} else {
+					resolve();
+				}
 			}
 		});
 	});

@@ -195,7 +195,7 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
 		// Volt (H.10): builtin-manifest.json hashes the volt-* built-ins as packaged; the app checks it when it
 		// scans built-in extensions, and product.json carries the manifest's own hash.
 		const builtinManifestDir = path.join(root, '.build', 'volt-builtin-manifest');
-		const builtinManifestText = cp.execFileSync(process.execPath, [path.join(import.meta.dirname, 'volt', 'release', 'builtinManifest.mjs'), path.join(root, '.build', 'extensions')], { encoding: 'utf8' });
+		const builtinManifestText = cp.execFileSync(process.execPath, [path.join(import.meta.dirname, 'volt', 'release', 'builtinManifest.mjs'), path.join(root, '.build', 'extensions')], { encoding: 'utf8', maxBuffer: 1024 * 1024 * 100 });
 		fs.mkdirSync(builtinManifestDir, { recursive: true });
 		fs.writeFileSync(path.join(builtinManifestDir, 'builtin-manifest.json'), builtinManifestText);
 		const voltBuiltinManifestSha256 = crypto.createHash('sha256').update(builtinManifestText, 'utf8').digest('hex');
@@ -566,20 +566,20 @@ function bundleNonNativeExtensionsInChildProcesses(): task.Task {
  */
 function buildVoltHelpersTask(platform: string, arch: string, sourceFolderName: string): task.Task {
 	return task.define(`build-volt-helpers-${platform}-${arch}`, async () => {
-		cp.execFileSync(process.execPath, [path.join(root, 'build', 'volt', 'helpers', 'buildHelpers.mjs'), '--platform', platform, '--arch', arch, '--source', sourceFolderName, '--out', path.join('.build', 'volt-helpers', `${platform}-${arch}`)], { cwd: root, stdio: 'inherit' });
+		cp.execFileSync(process.execPath, [path.join(root, 'build', 'volt', 'helpers', 'buildHelpers.mjs'), '--platform', platform, '--arch', arch, '--source', sourceFolderName, '--out', path.join('.build', 'volt-helpers', `${platform}-${arch}`)], { cwd: root, stdio: 'inherit', maxBuffer: 1024 * 1024 * 100 });
 		// The agent server as a Bun AOT executable (build/volt/bun/buildAgentServer.mjs): a third of the memory
 		// at rest and half the CPU of Electron-as-Node, which the launcher falls back to when it is not in the
 		// app's `out/` or does not start (agentServerLauncher.ts). VOLT_BUN_AGENT_SERVER=0 leaves it out, 1
 		// fails the build without Bun. Bun has no 32-bit ARM build.
 		const wanted = process.env['VOLT_BUN_AGENT_SERVER'];
-		const hasBun = !cp.spawnSync(process.env['BUN'] ?? 'bun', ['--version'], { stdio: 'ignore' }).error;
+		const hasBun = !cp.spawnSync(process.env['BUN'] ?? 'bun', ['--version'], { stdio: 'ignore', maxBuffer: 1024 * 1024 * 100 }).error;
 		if (wanted !== '1' && wanted !== '0' && !hasBun) {
 			console.warn('Bun is not installed: the agent server is packaged without its Bun executable and runs on Electron as Node.');
 		}
 		if (wanted !== '0' && arch !== 'armhf' && (hasBun || wanted === '1')) {
 			const bunOs = platform === 'win32' ? 'windows' : platform;
 			const executable = path.join('.build', 'volt-helpers', `${platform}-${arch}`, platform === 'win32' ? 'volt-agent-server.exe' : 'volt-agent-server');
-			cp.execFileSync(process.execPath, [path.join(root, 'build', 'volt', 'bun', 'buildAgentServer.mjs'), '--out', sourceFolderName, '--outfile', executable, '--target', `bun-${bunOs}-${arch === 'arm64' ? 'arm64' : 'x64'}`], { cwd: root, stdio: 'inherit' });
+			cp.execFileSync(process.execPath, [path.join(root, 'build', 'volt', 'bun', 'buildAgentServer.mjs'), '--out', sourceFolderName, '--outfile', executable, '--target', `bun-${bunOs}-${arch === 'arm64' ? 'arm64' : 'x64'}`], { cwd: root, stdio: 'inherit', maxBuffer: 1024 * 1024 * 100 });
 		}
 	});
 }

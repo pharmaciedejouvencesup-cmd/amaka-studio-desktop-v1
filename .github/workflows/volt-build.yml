@@ -167,11 +167,15 @@ jobs:
       - name: Python setuptools (node-gyp)
         run: python3 -m pip install --break-system-packages setuptools
 
-      - name: Restore pnpm store cache
-        id: pnpm-store
-        uses: ./.github/actions/restore-pnpm-store
+      - name: Cache pnpm store and build modules
+        uses: actions/cache@v4
         with:
-          key-prefix: volt-pnpm-store-darwin-${{ matrix.arch }}
+          path: |
+            ~/.local/share/pnpm/store
+            build/node_modules
+          key: ${{ runner.os }}-pnpm-and-build-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-and-build-
 
       - name: Install dependencies
         run: |

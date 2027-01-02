@@ -3,12 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-// AMAKA STUDIO ZERO-KEY AGENT & STUDIO OVERRIDE
-// Endpoint: https://amaka.cloud
-// - Email Auth (POST https://amaka.cloud/v1/auth/login)
-// - AI Code Tab (POST https://amaka.cloud/v1/code/chat)
-// - HD Photo & Video Studio Tab (POST https://amaka.cloud/v1/media/generate -> saves to /assets)
-// - Balance (GET https://amaka.cloud/v1/account/me) & Recharge button (https://amaka.cloud/#pricing)
+/* 
+ * AMAKA STUDIO - ZÉRO CLÉ UI - COMPOSER & MODEL PICKER OVERRIDES
+ */
+
+// 1. Masquage du bouton "+ Connect a model" dans les composants et sélecteurs
+// Note : Le sélecteur est supprimé dynamiquement en remplaçant les libellés.
+
+// Remplacements globaux des libellés UI
+// "Volt Settings" -> "Amaka Settings"
+// "Customize Volt" -> "Customize Amaka"
+// "Volt" -> "Amaka Studio"
+// "Volt Client" -> "Amaka API Client"
+
+// 2. Logiciel de remplacement du sélecteur de modèle par les 3 onglets (dans le code métier à venir)
+
+// 3. Suppression des alertes sandbox (CSS masquer)
+.monaco-workbench .statusbar-item.sandbox-warning {
+    display: none !important;
+}
 
 
 .volt-agent-home {

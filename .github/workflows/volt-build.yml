@@ -531,7 +531,6 @@ jobs:
         run: |
           . build/azure-pipelines/win32/exec.ps1
           $ErrorActionPreference = "Stop"
-          exec { pnpm run gulp "vscode-win32-${{ matrix.arch }}-system-setup" }
           exec { pnpm run gulp "vscode-win32-${{ matrix.arch }}-user-setup" }
 
       - name: Sign setups and collect assets
@@ -544,7 +543,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: volt-win32-${{ matrix.arch }}
-          path: .build/volt-assets/*
+          path: .build/win32-${{ matrix.arch }}/user-setup/*.exe
           retention-days: 7
           compression-level: 0
 

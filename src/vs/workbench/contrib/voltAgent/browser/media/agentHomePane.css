@@ -3,22 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-/* 
- * AMAKA STUDIO - ZÉRO CLÉ UI - COMPOSER & MODEL PICKER OVERRIDES
- */
-
-// 1. Masquage du bouton "+ Connect a model" dans les composants et sélecteurs
-// Note : Le sélecteur est supprimé dynamiquement en remplaçant les libellés.
-
-// Remplacements globaux des libellés UI
-// "Volt Settings" -> "Amaka Settings"
-// "Customize Volt" -> "Customize Amaka"
-// "Volt" -> "Amaka Studio"
-// "Volt Client" -> "Amaka API Client"
-
-// 2. Logiciel de remplacement du sélecteur de modèle par les 3 onglets (dans le code métier à venir)
-
-// 3. Suppression des alertes sandbox (CSS masquer)
 .monaco-workbench .statusbar-item.sandbox-warning {
     display: none !important;
 }
@@ -64,6 +48,7 @@
 	margin-left: 8px;
 	font-size: 11px;
 	font-weight: 600;
+	white-space: nowrap !important;
 	color: #d4af37;
 	background: rgba(212, 175, 55, 0.1);
 	border: 1px solid rgba(212, 175, 55, 0.3);
@@ -90,6 +75,7 @@
 .amaka-studio-recharge-btn:hover {
 	opacity: 0.9;
 }
+
 
 /* Pinned header bar: Search, then Filter, Open Workspace and New Chat. No fill of its own;
  * the sidebar surface shows through, with no plate and no dissolve into the list. */

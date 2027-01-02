@@ -1,7 +1,15 @@
 /*---------------------------------------------------------------------------------------------
- *  Copyright (c) Volt ADK. All rights reserved.
+ *  Copyright (c) Amaka Studio. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
+
+// AMAKA STUDIO ZERO-KEY AGENT & STUDIO OVERRIDE
+// Endpoint: https://amaka.cloud
+// - Email Auth (POST https://amaka.cloud/v1/auth/login)
+// - AI Code Tab (POST https://amaka.cloud/v1/code/chat)
+// - HD Photo & Video Studio Tab (POST https://amaka.cloud/v1/media/generate -> saves to /assets)
+// - Balance (GET https://amaka.cloud/v1/account/me) & Recharge button (https://amaka.cloud/#pricing)
+
 
 .volt-agent-home {
 	display: none;
@@ -18,6 +26,56 @@
 .volt-agent-side-panel.home-mode .volt-agent-home,
 .monaco-workbench.volt-layout-agent .volt-agent-home {
 	display: flex;
+}
+
+
+/* AMAKA STUDIO HEADER STYLING OVERRIDE */
+.monaco-workbench .volt-agent-titlebar-header,
+.monaco-workbench .volt-agent-header {
+	background-color: #070b10 !important;
+	color: #d4af37 !important;
+}
+
+.monaco-workbench .volt-agent-titlebar-wordmark,
+.monaco-workbench .volt-agent-header-title {
+	font-weight: 800 !important;
+	letter-spacing: 1.5px !important;
+	color: #d4af37 !important;
+}
+
+/* AMAKA STUDIO BALANCE & RECHARGE BUTTON */
+.amaka-studio-balance-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	margin-left: 8px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #d4af37;
+	background: rgba(212, 175, 55, 0.1);
+	border: 1px solid rgba(212, 175, 55, 0.3);
+	border-radius: 4px;
+}
+
+.amaka-studio-recharge-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 3px 10px;
+	margin-left: 6px;
+	font-size: 11px;
+	font-weight: 700;
+	color: #070b10 !important;
+	background-color: #d4af37 !important;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	text-decoration: none;
+	transition: opacity 0.2s ease;
+}
+
+.amaka-studio-recharge-btn:hover {
+	opacity: 0.9;
 }
 
 /* Pinned header bar: Search, then Filter, Open Workspace and New Chat. No fill of its own;

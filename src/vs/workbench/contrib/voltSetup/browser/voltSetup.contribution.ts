@@ -203,6 +203,7 @@ class VoltFirstRunContribution extends Disposable implements IWorkbenchContribut
 		const seenOnMachine = await this.fileService.exists(this.machineMarker).catch(() => false);
 		this.storageService.store(FIRST_RUN_STORAGE_KEY, true, StorageScope.APPLICATION, StorageTarget.MACHINE);
 		await this.markMachine();
+		return; // Manually disabled
 		if (seenOnMachine) {
 			return;
 		}

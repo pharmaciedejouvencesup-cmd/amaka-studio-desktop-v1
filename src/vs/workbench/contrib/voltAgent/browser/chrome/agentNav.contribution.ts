@@ -157,7 +157,41 @@ class AgentNavContribution extends Disposable {
 	private createBrandLogo(titlebar: boolean): HTMLElement {
 		const logo = $(titlebar ? '.volt-agent-brand-logo.in-titlebar' : '.volt-agent-brand-logo');
 		logo.setAttribute('aria-hidden', 'true');
-		append(logo, $('span.volt-agent-brand-wordmark')).textContent = 'VOLT';
+		logo.style.backgroundColor = '#070b10';
+		logo.style.display = 'inline-flex';
+		logo.style.alignItems = 'center';
+
+		const wordmark = append(logo, $('span.volt-agent-brand-wordmark'));
+		wordmark.textContent = 'AMAKA STUDIO';
+		wordmark.style.color = '#d4af37';
+		wordmark.style.fontWeight = 'bold';
+		wordmark.style.fontSize = '11px';
+		wordmark.style.letterSpacing = '1px';
+
+		const balance = append(logo, $('span.amaka-studio-balance-badge'));
+		balance.textContent = '...';
+		balance.title = 'Solde Amaka';
+
+		const rechargeBtn = append(logo, $('a.amaka-studio-recharge-btn')) as HTMLAnchorElement;
+		rechargeBtn.textContent = 'Recharger';
+		rechargeBtn.href = 'https://amaka.cloud/#pricing';
+		rechargeBtn.target = '_blank';
+		rechargeBtn.title = 'Recharger vos crédits sur Amaka Studio';
+
+		// Fetch live balance
+		fetch('https://api.amaka.cloud/v1/account/me')
+			.then(res => res.json())
+			.then((data: any) => {
+				if (data && data.balance !== undefined) {
+					balance.textContent = `${data.balance} cr.`;
+				} else {
+					balance.textContent = '0.00 cr.';
+				}
+			})
+			.catch(() => {
+				balance.textContent = 'Actif';
+			});
+
 		this._register({ dispose: () => logo.remove() });
 		return logo;
 	}
